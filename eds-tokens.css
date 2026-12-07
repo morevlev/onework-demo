@@ -1,0 +1,121 @@
+/* SDS ENG theme 1.14.0 · edsSys */
+@font-face {
+  font-family: "SB Sans Text Body";
+  src: url("./assets/SBSansText-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  --eds-body-font: "SB Sans Text Body", var(--font);
+  --eds-BodyXXS: 500 10px/12px var(--eds-body-font);
+  --eds-BodyL: 500 18px/24px var(--eds-body-font);
+  --eds-forePrimary: #060a0cf5;
+  --eds-foreSecondary: #13181b8f;
+  --eds-foreAccent: #1549ab;
+  --eds-foreAccentHover: #2969e3;
+  --eds-backBase1: #FFFFFF;
+  --eds-backCanvas: #f7f9fb;
+  --eds-backPrimary: #f2f5f8;
+  --eds-TextMB: 600 16px/24px var(--font);
+  --eds-TextSN: 400 14px/20px var(--font);
+  --eds-TextSB: 600 14px/20px var(--font);
+  --eds-BodyXS: 500 12px/14px var(--eds-body-font);
+  --eds-BodyM: 500 16px/20px var(--eds-body-font);
+  --eds-BodyS: 500 14px/16px var(--eds-body-font);
+  --eds-BodyLightXS: 400 12px/14px var(--font);
+}
+:root[data-theme="dark"] {
+  --eds-forePrimary: #f2f5f8f5;
+  --eds-foreSecondary: #f2f5f88f;
+  --eds-foreAccent: #528eff;
+  --eds-foreAccentHover: #8bb2fc;
+  --eds-backBase1: #1E1E1E;
+  --eds-backCanvas: #171717;
+  --eds-backPrimary: #262626;
+}
+
+#workspace-settings, .widget, #surface, .pix-command {
+  --ink:var(--eds-forePrimary);
+  --muted:var(--eds-foreSecondary);
+  --blue:var(--eds-foreAccent);
+  --paper:var(--eds-backBase1);
+  --canvas:var(--eds-backCanvas);
+  color:var(--ink);
+}
+.widget[data-kind=day] .ow-day-card, #surface .ow-day-dialog {
+  --day-ink:var(--ink);
+  --day-muted:var(--muted);
+}
+.day-panel .ow-day-link:hover {color:var(--eds-foreAccentHover);}
+.day-panel :is(.feed-card,.day-note) {background:var(--eds-backCanvas);}
+
+.day-panel .feed-card:hover {background:var(--eds-backPrimary);}
+.widget .card-head {font:var(--eds-TextMB);}
+.widget .card-count {color:var(--muted);}
+.record-name, .ow-ap-name {font:var(--eds-BodyS);}
+.review-copy strong {font:var(--eds-BodyS);}
+.review-copy small, .ow-metric-date, .ow-goal-deadline,
+.ow-ap-kind, .ow-ap-owner, .ow-ap-meta, .ow-ap-time {font:var(--eds-BodyXS);}
+.ow-ap-card, .ow-ap-dialog, .ow-ap-detail {color:var(--ink);}
+:is(.ow-ap-card,.ow-ap-dialog,.ow-ap-detail) :is(.ow-ap-kind,.ow-ap-muted,.ow-ap-time,.ow-ap-id,dt) {color:var(--muted);}
+.ow-ap-row:is(:hover,:focus-visible) {background:var(--canvas);}
+.ow-ap-link {color:var(--blue);}
+.mood-week {width:100%;display:grid;gap:8px;}
+.mood-week small {font:var(--eds-BodyXS);color:var(--muted);}
+.mood-week .mood-face {width:48px;height:48px;}
+.welcome-journal {display:grid;gap:8px;width:min(100%,640px);min-width:0;text-align:start;margin-top:16px;}
+.welcome-journal .morning-note {overflow-wrap:anywhere;}
+.flow-mood-slider {accent-color:var(--blue);}
+
+:root {--eds-borderBase:#060a0c0f;}
+:root[data-theme="dark"] {--eds-borderBase:#ffffff1f;}
+#board:not(.editing) .widget:hover {box-shadow:none;outline:2px solid var(--eds-borderBase);outline-offset:-2px;}
+.page-heading {display:flex;align-items:center;gap:6px;min-width:0;}
+.page-heading h1 {min-width:0;overflow:hidden;text-overflow:ellipsis;}
+#rename-page {flex:none;}
+#board:not(.editing) .card-head {column-gap:0;}
+#board:not(.editing) .card-count {position:relative;min-width:16px;margin-inline-start:6px;}
+#board:not(.editing) .card-open:not(:has(+ .card-count)) {position:relative;padding-inline-end:22px;}
+#board:not(.editing) :is(.card-open:not(:has(+ .card-count)),.card-count)::after {
+  content:"";position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;background:var(--ink);mask:url(assets/fullscreen.svg) center/contain no-repeat;visibility:hidden;
+}
+#board:not(.editing) .card-open:not(:has(+ .card-count))::after {inset-inline-start:auto;inset-inline-end:0;}
+#board:not(.editing) .widget:is(:hover,:has(.card-open:focus-visible)) .card-count {color:transparent;}
+#board:not(.editing) .widget:is(:hover,:has(.card-open:focus-visible)) :is(.card-count,.card-open)::after {visibility:visible;}
+
+:is(.record-status,.ow-ap-tag,.agenda-state,.ow-tl-now-label),
+.day-card-strip :is(.agenda-state,.ow-tl-now-label) {font:var(--eds-BodyXS);}
+
+/* SDS ENG Marker: BodyXS with 3px vertical and 6px horizontal insets. */
+:is(.record-status,.ow-ap-tag,.agenda-state,.ow-tl-now-label) {
+  box-sizing:border-box;height:20px;align-items:center;justify-content:center;display:inline-flex;
+}
+:is(.record-status,.ow-ap-tag) {
+  padding:3px 6px;border-radius:2px;letter-spacing:0;outline:0;
+}
+:is(.record-status,.ow-ap-tag) {color-scheme:light;}
+:root[data-theme=dark] :is(.record-status,.ow-ap-tag) {color-scheme:dark;}
+:root :is(.record-status,.ow-ap-tag--sigma,.ow-ap-tag--psi) {color:light-dark(#108e26,#24b23e);background:light-dark(#1a9e321f,#24b23e33);}
+:root :is(.record-status.progress,.ow-ap-tag--ift) {color:light-dark(#0c72b6,#199af0);background:light-dark(#118cdf1f,#199af033);}
+:root :is(.record-status.wait,.ow-ap-tag--prom) {color:light-dark(#485056,#d5dfe6);background:light-dark(#060a0c0f,#ffffff1f);}
+:root .ow-ap-tag--prepare {color:light-dark(#722ba1,#c46bff);background:light-dark(#ad42f51f,#c46bff33);}
+
+.issue-detail-priority {display:flex;align-items:center;gap:6px;}
+.surface .issue-detail-priority .record-icon.priority {display:inline-block;}
+
+
+/* Widget controls that otherwise inherit the browser’s 16px default. */
+.flow-mood-scale .flow-primary, .worklog-form .flow-primary, .flow-result, .widget .card-count,
+.worklog-reminder textarea, .feed-grid > .overview-empty {font:var(--eds-BodyM);}
+
+.mood-week-body {display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:end;gap:16px;}
+.mood-week-summary {display:grid;justify-items:center;gap:6px;color:var(--eds-forePrimary);font:var(--eds-BodyXS);}
+.mood-week-chart {min-width:0;}
+.mood-trend {display:block;width:100%;height:66px;color:var(--eds-foreAccent);fill:currentColor;}
+.mood-trend path {vector-effect:non-scaling-stroke;}
+.mood-area {opacity:.09;}
+.mood-curve {fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
+.mood-midline {stroke:var(--eds-borderBase);stroke-dasharray:2 4;}
+.mood-week-dates {display:flex;justify-content:space-between;margin-top:4px;}

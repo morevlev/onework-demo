@@ -1,0 +1,178 @@
+// One paper character, drawn on the same square grid in every pose.
+// # outlines the sheet and its shoes, + is paper, * marks its folded corner.
+const sheet = [
+  '.##########.....',
+  '#+++++++++*#....',
+  '#+++++++++**#...',
+  '#+++++++++***#..',
+  '#+++++++++****#.',
+  '#+++++++++#####.',
+  '#+++++++++++++#.',
+  '#+++++++++++++#.',
+  '#+++++++++++++#.',
+  '#+++++++++++++#.',
+  '#+++++++++++++#.',
+  '#+++++++++++++#.',
+  '.#############..'
+];
+const expressions = {
+  idle:  ['##..##','##..##','......','..##..'],
+  focus: ['......','##..##','......','...##.'],
+  speak: ['##..##','##..##','......','..##..','..##..'],
+  break: ['.#..#.','#....#','......','..##..']
+};
+// These small props follow the workbook character in assets/companion.svg.
+const poses = {
+  walk:   {name:'прогуливается', prop:['....#','...##','###..'], x:16, y:9},
+  water:  {name:'пьёт воду', prop:['#####','#+++#','#***#','#***#','.###.'], x:14,y:9},
+  focus:  {name:'работает за ноутбуком', prop:['..######','..#****#','..#****#','.######.','#######.'], x:12,y:12},
+  listen: {name:'слушает встречу', prop:['....#######','...#.......#','..#.........#','.#...........#','.#...........#','###.........###','#*#.........#*#','###.........###'],x:2,y:1},
+  speak:  {name:'ведёт встречу', prop:['.#...','#####','##+##','#####','..#..'], x:16,y:7},
+  lunch:  {name:'обедает', prop:['.....#','....#','......','#######','#*****#','.#####.'],x:12,y:10},
+  break:  {name:'разминается', prop:['#.................#','##...............##','.##.............##','..##...........##'],x:0,y:6},
+  book:   {name:'читает', prop:['###...###','#++#.#++#','#++###++#','#+++#+++#','#########'],x:7,y:12},
+  prep:   {name:'готовит материалы', prop:['......##','.....#*#','###.#*#.','#++###..','#####...'],x:11,y:11},
+  alarm:  {name:'напоминает о встрече',prop:['..##........##','.####......####','...#........#..'],x:2,y:0}
+};
+const numbers = {
+  '0':['01110','10001','10001','10001','10001','10001','01110'],
+  '1':['00100','01100','00100','00100','00100','00100','01110'],
+  '2':['01110','10001','00001','00010','00100','01000','11111'],
+  '3':['11110','00001','00001','01110','00001','00001','11110'],
+  '4':['00010','00110','01010','10010','11111','00010','00010'],
+  '5':['11111','10000','10000','11110','00001','00001','11110'],
+  '6':['01110','10000','10000','11110','10001','10001','01110'],
+  '7':['11111','00001','00010','00100','01000','01000','01000'],
+  '8':['01110','10001','10001','01110','10001','10001','01110'],
+  '9':['01110','10001','10001','01111','00001','00001','01110'],
+  ':':['0','0','1','0','1','0','0']
+};
+Object.assign(numbers,{
+  'П':['11111','10001','10001','10001','10001','10001','10001'],
+  'Н':['10001','10001','10001','11111','10001','10001','10001'],
+  'В':['11110','10001','10001','11110','10001','10001','11110'],
+  'Т':['11111','00100','00100','00100','00100','00100','00100'],
+  'С':['01111','10000','10000','10000','10000','10000','01111'],
+  'Р':['11110','10001','10001','11110','10000','10000','10000'],
+  'Ч':['10001','10001','10001','01111','00001','00001','00001'],
+  'Б':['11111','10000','10000','11110','10001','10001','11110'],
+  'А':['01110','10001','10001','11111','10001','10001','10001'],
+  'Г':['11111','10000','10000','10000','10000','10000','10000'],
+  'Д':['00110','01010','01010','01010','01010','11111','10001'],
+  'Е':['11111','10000','10000','11110','10000','10000','11111'],
+  'И':['10001','10011','10011','10101','11001','11001','10001'],
+  'Й':['01010','00100','10001','10011','10101','11001','10001'],
+  'К':['10001','10010','10100','11000','10100','10010','10001'],
+  'Л':['00111','01001','01001','01001','01001','01001','10001'],
+  'М':['10001','11011','10101','10101','10001','10001','10001'],
+  'О':['01110','10001','10001','10001','10001','10001','01110'],
+  'У':['10001','10001','10001','01111','00001','00010','11100'],
+  'Ф':['00100','01110','10101','10101','01110','00100','00100'],
+  'Ю':['10110','10101','10101','11101','10101','10101','10110'],
+  'Я':['01111','10001','10001','01111','00101','01001','10001'],
+  ',':['00','00','00','00','00','01','01','10'],
+  '.':['0','0','0','0','0','0','1'],
+  ' ':['00']
+});
+const ns = 'http://www.w3.org/2000/svg';
+function svg(name, attributes) {
+  const node = document.createElementNS(ns,name);
+  for (const [key,value] of Object.entries(attributes)) node.setAttribute(key,value);
+  return node;
+}
+function pixels(rows, symbol, size = 1) {
+  const cells = [];
+  rows.forEach((row,y) => [...row].forEach((cell,x) => {
+    if (cell === symbol) cells.push(`M${x} ${y}h${size}v${size}h-${size}z`);
+  }));
+  return cells.join('');
+}
+function sprite(parent, rows, x, y) {
+  const group = svg('g',{transform:`translate(${x} ${y})`});
+  for (const [symbol,shade] of [['#','ink'],['+','paper'],['*','fold']]) {
+    const d = pixels(rows,symbol);
+    if (d) group.append(svg('path',{d,class:'clock-'+shade}));
+  }
+  parent.append(group);
+}
+const weekday = new Intl.DateTimeFormat('ru',{weekday:'long',timeZone:'UTC'});
+const shortDate = new Intl.DateTimeFormat('ru',{day:'numeric',month:'long',timeZone:'UTC'});
+
+function sceneFor(pose,time) {
+  if (pose === 'idle') {
+    const [hour,minute] = time.split(':').map(Number);
+    return (hour*60+minute)%8 < 5 ? 'walk' : 'water';
+  }
+  return Object.hasOwn(poses,pose) ? pose : 'walk';
+}
+
+function character(state, guest) {
+  const info = poses[state];
+  const figure = svg('g',{transform:'translate(0 1) scale(1.55)'});
+  const body = svg('g',{class:'clock-polya'});
+  figure.append(body);
+  sprite(body,sheet,2,2);
+  for (const [part,x] of [['rear',5],['front',12]]) {
+    const foot = svg('g',{class:'clock-foot foot-'+part});
+    sprite(foot,['##.','###'],x,15);
+    body.append(foot);
+  }
+  if (guest) {
+    const restingFeet = svg('g',{class:'guest-resting-feet'});
+    sprite(restingFeet,['##.....##.','###....###'],5,15);
+    body.append(restingFeet);
+  }
+  const face = svg('g',{class:'clock-face'});
+  sprite(face,expressions[state] || expressions.idle,5,8);
+  body.append(face);
+  const gesture = svg('g',{class:'clock-gesture'});
+  sprite(gesture,info.prop,info.x,info.y);
+  body.append(gesture);
+  if (state === 'alarm') sprite(body,['.###.','#.+.#','#.###','#...#','.###.'],6,11);
+  return figure;
+}
+
+const calendarFormat = new Intl.DateTimeFormat('ru-RU',{
+  weekday:'short',day:'numeric',month:'short',timeZone:'UTC'
+});
+
+function pixSprite(state, guest = false) {
+  const figure = svg('svg',{viewBox:'0 0 35 30','aria-hidden':'true',
+    class:'pix-sprite '+(guest?'pix-guest':'pix-host')});
+  figure.append(character(state,guest));
+  return figure;
+}
+
+export function updateClock(clock, time, pose, isoDate) {
+  const state = sceneFor(pose,time);
+  if (clock.dataset.time === time && clock.dataset.pose === state && clock.dataset.date === isoDate) return;
+  let lane = clock.querySelector('.pix-lane');
+  if (!lane) {
+    lane = document.createElement('span');
+    lane.className = 'pix-lane';
+    clock.append(lane);
+  }
+  if (clock.dataset.pose !== state) {
+    lane.replaceChildren(pixSprite(state));
+    if (state === 'listen' || state === 'speak') lane.append(pixSprite('walk',true));
+  }
+  clock.dataset.time = time;
+  clock.dataset.pose = state;
+  clock.dataset.date = isoDate;
+  clock.dateTime = isoDate+'T'+time;
+  const date = new Date(isoDate+'T12:00:00Z');
+  clock.setAttribute('aria-label',weekday.format(date)+', '+shortDate.format(date)+', '+time+'. Пикс '+poses[state].name);
+  const label = calendarFormat.format(date)+', '+time;
+  const display = svg('svg',{'aria-hidden':'true',class:'clock-readout'});
+  let x = 0;
+  const accent = label.lastIndexOf(',');
+  [...label.toLocaleUpperCase('ru-RU')].forEach((symbol,index)=>{
+    const rows = numbers[symbol] || numbers[' '];
+    display.append(svg('path',{class:index===accent?'clock-comma':'clock-digit',
+      transform:'translate('+x+' 0)',d:pixels(rows,'1',.84)}));
+    x += rows[0].length+1;
+  });
+  display.setAttribute('viewBox','0 0 '+(x-1)+' 8');
+  clock.querySelector('.clock-readout')?.remove();
+  clock.append(display);
+}

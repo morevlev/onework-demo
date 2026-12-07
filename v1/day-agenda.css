@@ -1,0 +1,51 @@
+.schedule-entry .ow-day-event.timeline-preview {
+  background: var(--canvas);
+}
+.entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 8px;
+}
+.entry-detail .entry-actions > :is(a,button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font: 400 14px/20px var(--font);
+  text-decoration: none;
+}
+.entry-detail .entry-actions > :is(a,button):hover {
+  text-decoration: underline;
+}
+.adjacent-overview .overview-schedule {
+  display: grid;
+  min-width: 0;
+}
+.adjacent-overview .ow-day-event-list {
+  margin-top: 8px;
+}
+.adjacent-overview .overview-schedule-head h4 {
+  margin: 0;
+}
+.adjacent-date {color:var(--muted);font:400 12px/16px var(--font);margin-inline-start:8px;white-space:nowrap;}
+.adjacent-items {display:grid;align-content:start;justify-items:start;gap:8px;min-width:0;}
+.adjacent-items :is(h5,p) {margin:0;}
+.adjacent-items h5 {font:600 14px/20px var(--font);}
+.adjacent-items p {font:400 14px/20px var(--font);color:var(--muted);}
+.adjacent-items :is(.adjacent-task,.brief-activity) {
+  display:grid;grid-template-columns:16px minmax(0,1fr);align-items:start;
+  width:calc(100% + 16px);min-height:48px;gap:8px;padding:8px;margin-inline:-8px;
+  color:var(--ink);font:400 14px/20px var(--font);
+}
+.adjacent-items :is(.adjacent-task,.brief-activity) > .day-system-icon {margin-top:2px;}
+.adjacent-task-copy {display:grid;gap:2px;min-width:0;}
+.adjacent-task-copy small {color:var(--muted);font:400 12px/16px var(--font);}
+.adjacent-overview .overview-schedule > h4 {margin:0 0 12px;font:600 16px/24px var(--font);}
+.adjacent-overview .brief-useful > .flow-history {grid-column:1/-1;}

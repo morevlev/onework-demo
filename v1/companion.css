@@ -1,0 +1,105 @@
+.ow-companion {
+  display: block;
+  overflow: visible;
+  --ow-gesture: ow-polya-tilt;
+}
+.ow-companion-ring, .ow-companion-gesture {
+  transform-box: view-box;
+  transform-origin: 49% 80%;
+}
+.ow-companion[data-pose="listen"], .ow-companion[data-pose="speak"] {
+  --ow-gesture: ow-polya-nod;
+}
+.ow-companion[data-pose="break"] { --ow-gesture: ow-polya-stretch; }
+.ow-companion[data-pose="focus"], .ow-companion[data-pose="prep"] {
+  --ow-gesture: ow-polya-lean;
+}
+.ow-companion-page {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 28.3px 43px;
+}
+.ow-clock-hands { pointer-events: none; }
+
+/* The image keeps the dimensions and hit area of OneWork's existing Home control. */
+.ow-brand-mark {
+  position: relative;
+  display: block;
+  line-height: 0;
+}
+.ow-brand-mark > img { display:block; }
+.ow-brand-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+}
+.ow-brand-fold, .ow-brand-eyes { opacity: 0; }
+.ow-brand-eyes {
+  transform: translate(var(--ow-look-x,0px), var(--ow-look-y,0px));
+}
+.ow-brand-peek:is(:hover,:focus-visible) .ow-brand-fold { opacity: .75; }
+html[data-companion="on"] .ow-brand-peek:is(:hover,:focus-visible) .ow-brand-eyes {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ow-companion[data-urgent="true"] .ow-companion-ring {
+    animation: ow-polya-ring 560ms cubic-bezier(.38,.03,.32,1) 1 both;
+  }
+  :is(button:hover:not(:disabled),button:focus-visible) .ow-companion-gesture,
+  .ow-day-moment .ow-companion:hover .ow-companion-gesture {
+    animation: var(--ow-gesture) 600ms ease-in-out 1;
+  }
+  :is(button:hover:not(:disabled),button:focus-visible) .ow-companion-page,
+  .ow-day-moment .ow-companion:hover .ow-companion-page {
+    animation: ow-polya-page 660ms ease-in-out 1;
+  }
+  .ow-brand-fold, .ow-brand-eyes { transition: opacity 150ms ease; }
+  html[data-companion="on"] .ow-brand-peek:is(:hover,:focus-visible) .ow-brand-eyes {
+    animation: ow-brand-hello 400ms ease-out 1;
+  }
+}
+@keyframes ow-polya-tilt {
+  40% { transform: translateY(-.75px) rotate(-3deg); }
+}
+@keyframes ow-polya-nod {
+  43% { transform: translateY(1.2px) scaleY(.975) rotate(2deg); }
+  72% { transform: translateY(-.3px) rotate(-1deg); }
+}
+@keyframes ow-polya-stretch {
+  42% { transform: scale(.98,1.045) rotate(-2deg); }
+}
+@keyframes ow-polya-lean {
+  47% { transform: skewX(-2deg) rotate(1.3deg); }
+}
+@keyframes ow-polya-ring {
+  0%,100% { transform: rotate(0); }
+  24% { transform: rotate(-7deg); }
+  60% { transform: rotate(5deg); }
+}
+@keyframes ow-polya-page {
+  0%,100% { opacity: 0; }
+  9% { opacity: .93; transform: skewY(0) scaleX(.98); }
+  42% { opacity: 1; transform: skewY(-8deg) scaleX(.17); }
+  78% { opacity: .94; transform: skewY(1deg) scaleX(-.9); }
+  99% { opacity: 0; transform: scaleX(-.98); }
+}
+@keyframes ow-brand-hello {
+  0% { opacity: 0; transform: translate(0,1.5px); }
+  65% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ow-companion { --ow-look-x: 0px !important; --ow-look-y: 0px !important; }
+  .ow-brand-eyes { transform: none; }
+}
+/* Preserve the ink outline against a dark widget surface. */
+:root[data-theme="dark"] .ow-companion {
+  --ow-pet-line: #8793ad;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ow-companion {
+    --ow-pet-line: #8793ad;
+  }
+}

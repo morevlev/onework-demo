@@ -1,0 +1,59 @@
+.day-journal-review.worklog-form,.day-journal-review .worklog-form {
+  display:grid;
+  justify-items:start;
+  row-gap:20px;
+}
+.worklog-form :is(.worklog,.worklog-plan,.worklog-reminder) {
+  width:min(100%,640px);
+  min-width:0;
+}
+.worklog-header,.worklog-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  column-gap:16px;
+}
+.worklog-total,.worklog-duration {
+  font:400 14px/20px var(--font);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  color:var(--muted);
+}
+.worklog .worklog-source {margin:4px 0 12px;}
+.worklog .worklog-fields {
+  display:grid;
+  gap:4px;
+  max-height:244px;
+  overflow:auto;
+  scrollbar-gutter:stable;
+  margin:0;
+  padding:2px 6px 2px 0;
+}
+.worklog-row,.worklog-plan-row {min-height:48px;cursor:pointer;}
+.worklog-task {display:grid;align-content:center;min-width:0;gap:2px;}
+.worklog .worklog-duration {display:flex;align-items:center;gap:8px;}
+.worklog-input {
+  width:64px;
+  height:36px;
+  padding:0 10px;
+  text-align:right;
+  font:inherit;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+  background:var(--canvas);
+  border:0;
+  border-radius:6px;
+}
+.worklog-input:focus-visible {outline:2px solid var(--blue);outline-offset:0;}
+.worklog-input[aria-invalid=true] {outline:2px solid var(--danger,#b43a47);}
+.worklog-plan {margin:0;padding:0;border:0;}
+.worklog-plan legend,.worklog-reminder strong {
+  margin-bottom:8px;
+  padding:0;
+  font:600 16px/24px var(--font);
+}
+.worklog-plan-row {display:flex;align-items:center;gap:12px;}
+.worklog-plan-row input {width:16px;height:16px;margin:0;}
+.worklog-reminder {display:grid;}
+.worklog-form .worklog-reminder textarea {width:100%;margin:0;resize:vertical;}
+.worklog-form > .flow-primary:disabled {opacity:.55;}

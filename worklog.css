@@ -1,0 +1,77 @@
+.day-journal-review.worklog-form,.day-journal-review .worklog-form {
+  display:grid;
+  justify-items:start;
+  row-gap:20px;
+}
+.worklog-form :is(.worklog,.worklog-plan,.worklog-reminder) {
+  width:min(100%,640px);
+  min-width:0;
+}
+.worklog-form .worklog {width:100%;container-type:inline-size;}
+.worklog-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  column-gap:16px;
+}
+.worklog-total,.worklog-duration {
+  font:var(--eds-BodyS);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  color:var(--muted);
+}
+.worklog .worklog-source {margin:4px 0 12px;}
+.worklog .worklog-fields {width:100%;border-collapse:collapse;table-layout:auto;margin:8px 0 12px;}
+.worklog-fields th,.worklog-fields td {padding:4px 8px 4px 0;text-align:left;vertical-align:middle;}
+.worklog-fields thead th,.worklog-fields .worklog-key {font:var(--eds-BodyXS);color:var(--eds-foreSecondary);}
+.worklog-fields :is(th,td):first-child {width:1%;white-space:nowrap;padding-right:16px;}
+.worklog-fields :is(th,td):last-child {width:1%;padding-right:2px;text-align:right;white-space:nowrap;}
+.worklog-fields .worklog-key,.worklog-fields .worklog-name,.worklog-fields .worklog-input {font:var(--eds-BodyS);}
+.worklog-fields .worklog-name {color:var(--eds-forePrimary);}
+.worklog-name-text {display:block;contain:inline-size;white-space:nowrap;overflow:hidden;mask-image:linear-gradient(to right,#000 calc(100% - 14px),transparent); }
+.worklog-input::placeholder {font:inherit;color:var(--eds-foreSecondary);}
+.worklog-plan-row {min-height:48px;cursor:pointer;}
+.worklog-task {display:grid;align-content:center;min-width:0;gap:2px;}
+.worklog .worklog-duration {display:flex;align-items:center;gap:8px;}
+.worklog-input {
+  width:64px;
+  height:28px;
+  padding:0 10px;
+  text-align:right;
+  font:inherit;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+  background:transparent;
+  border:0;
+  border-radius:6px;
+}
+.worklog-input:hover {box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--eds-foreAccentHover) 56%,transparent);}
+.worklog-input:focus {outline:2px solid var(--blue);outline-offset:0;}
+.worklog-input[aria-invalid=true] {outline:2px solid var(--danger,#b43a47);}
+.worklog-plan {margin:0;padding:0;border:0;}
+.worklog-plan legend,.worklog-reminder strong {
+  margin-bottom:8px;
+  padding:0;
+  font:600 16px/24px var(--font);
+}
+.worklog-plan-row {display:flex;align-items:center;gap:12px;}
+.worklog-plan-row input {width:16px;height:16px;margin:0;}
+.worklog-reminder {display:grid;}
+.worklog-form .worklog-reminder textarea {width:100%;margin:0;resize:vertical;}
+.worklog-form > .flow-primary:disabled {opacity:.55;}
+
+.worklog-fields tfoot td:only-child {width:auto;padding:12px 2px 0;text-align:right;}
+
+.worklog-fields tbody tr:hover > * {background:var(--eds-backPrimary);}
+.worklog-fields tbody tr > :first-child,.worklog-fields tbody tr > :last-child {position:relative;}
+.worklog-fields tbody tr:hover > :first-child::before,
+.worklog-fields tbody tr:hover > :last-child::after {
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:8px;
+  background:var(--eds-backPrimary);
+}
+.worklog-fields tbody tr:hover > :first-child::before {right:100%;border-radius:6px 0 0 6px;}
+.worklog-fields tbody tr:hover > :last-child::after {left:100%;border-radius:0 6px 6px 0;}

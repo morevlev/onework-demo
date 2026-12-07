@@ -1,0 +1,89 @@
+.ow-metric {
+  --metric-series: #5b55a7;
+  --metric-grid: #e3e7ec;
+  --metric-track: #e8edf0;
+  --metric-positive: #21785f;
+  --metric-fill: #3c9579;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  container-type: inline-size;
+}
+:root[data-theme="dark"] .ow-metric {
+  --metric-series: #b8adf1;
+  --metric-grid: #484c53;
+  --metric-track: #43494a;
+  --metric-positive: #8bd4b7;
+  --metric-fill: #79bea3;
+}
+.ow-metric[data-metric-view="product"], .ow-metric[data-metric-view="goal"] {
+  --metric-series: var(--metric-positive);
+}
+.ow-metric-number { font-size: 23px; line-height: 26px; letter-spacing: -.7px; font-weight: 600; white-space: nowrap; }
+.ow-metric-number > span { margin-left: 4px; font-size: 14px; font-weight: 400; letter-spacing: 0; }
+.ow-history { width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.ow-history-head, .ow-goal-summary { display:flex; align-items: center; justify-content:space-between; gap:8px; min-width:0; }
+.ow-history-head { min-height: 26px; flex:0 0 auto; }
+.ow-history-readout { display:flex; align-items:baseline; flex-wrap:wrap; gap:0 8px; min-width:0; }
+.ow-metric-date, .ow-metric-unit-label, .ow-goal-caption, .ow-goal-deadline, .ow-metric-caption { color:var(--muted); font-size:12px; line-height:16px; }
+.ow-metric-unit-label { order:1; }
+.ow-metric-date { order:2; }
+.ow-period-select { appearance:auto; display:block; flex:none; width:76px; height:24px; background:var(--paper); color:var(--muted); border:0; border-radius:4px; padding-inline:2px; font:inherit; font-size:12px; line-height:16px; cursor:pointer; }
+.ow-period-select:hover { color:var(--ink); background:var(--canvas); }
+.ow-period-select:focus-visible, .ow-plot-canvas:focus-visible { outline:2px solid var(--blue); outline-offset:2px; border-radius:3px; }
+.ow-history-plot { flex:1 1 0; min-height:0; }
+.ow-plot { display:grid; grid-template-columns:max-content minmax(0,1fr); grid-template-rows:minmax(0,1fr) 14px; column-gap:7px; row-gap:5px; height:100%; padding:3px 3px 0 0; }
+.ow-plot-y, .ow-plot-x { position:relative; color:var(--muted); font-size:10px; line-height:12px; }
+.ow-plot-y { min-width:1.3em; }
+.ow-metric[data-metric-view="product"] .ow-plot-y,
+.ow-metric[data-metric-view="goal"] .ow-plot-y { min-width:2.05em; }
+.ow-plot-y > span, .ow-plot-x > span { position:absolute; white-space:nowrap; }
+.ow-plot-y > span { right:0; transform:translateY(-50%); }
+.ow-plot-x { grid-column:2; }
+.ow-plot-x > span { transform:translateX(-50%); }
+.ow-plot-x .first { transform:none; }
+.ow-plot-x .last { transform:translateX(-100%); }
+.ow-plot-canvas { position:relative; min-width:0; cursor:crosshair; touch-action:pan-y; }
+.ow-plot-canvas svg { position:absolute; inset:0; height:100%; width:100%; fill:none; stroke:var(--metric-series); stroke-width:1.8px; stroke-linecap:round; stroke-linejoin:round; overflow:visible; pointer-events:none; }
+.ow-plot-rule, .ow-plot-point, .ow-plot-guide { position:absolute; pointer-events:none; }
+.ow-plot-rule { left:0; right:0; height:1px; background:var(--metric-grid); }
+.ow-plot-point { width:4px; height:4px; border-radius:50%; background:var(--metric-series); transform:translate(-50%,-50%); }
+.ow-plot-point.selected { width:7px; height:7px; box-shadow:0 0 0 1.5px var(--paper); }
+.ow-plot-guide { top:0; bottom:0; border-left:1px dashed var(--muted); opacity:.65; }
+.ow-goal { width:100%; height:100%; min-height:0; display:flex; flex-direction:column; }
+.ow-goal-caption { display:flex; justify-content:space-between; gap:0 5px; flex-wrap:wrap; margin-top:2px; }
+.ow-goal-completion { color:var(--metric-positive); white-space:nowrap; }
+.ow-goal-deadline { white-space:nowrap; }
+.ow-bullet { margin-top:auto; padding-top:12px; }
+.ow-bullet-track { position:relative; height:7px; margin:3px 0 7px; border-radius:3px; background:var(--metric-track); }
+.ow-bullet-value { display:block; height:100%; background:var(--metric-fill); border-radius:3px; }
+.ow-bullet-target { position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--ink); transform:translateX(-50%); }
+.ow-bullet-axis { position:relative; display:flex; justify-content:space-between; gap:8px; color:var(--muted); font-size:11px; line-height:15px; }
+.ow-bullet-target-label { position:absolute; transform:translateX(calc(-100% - 4px)); color:var(--ink); white-space:nowrap; }
+.ow-period-group { display:flex; align-items:center; gap:4px; flex:none; }
+.ow-metric-dialog { display:grid; gap:24px; }
+.ow-metric-dialog > .ow-goal { width:min(100%,400px); height:auto; }
+.ow-metric-dialog .ow-history { height:auto; gap:14px; }
+.ow-metric-dialog .ow-history-plot { flex:none; height:clamp(156px,25vh,240px); }
+.ow-metric-dialog .ow-metric-number { font-size:28px; line-height:34px; }
+.ow-metric-dialog .ow-plot { grid-template-rows:minmax(0,1fr) 16px; row-gap:8px; }
+.ow-metric-dialog .ow-plot-y, .ow-metric-dialog .ow-plot-x { font-size:12px; line-height:16px; }
+.surface:has(.ow-metric-dialog) { width:min(760px,calc(100% - 48px)); }
+@container (min-width:380px) { .ow-plot-x, .ow-plot-y { font-size:11px; } }
+@container (max-width:350px) {
+  .ow-plot-x .extra { display:none; }
+  .ow-metric-unit-label { order:3; flex-basis:100%; font-size:10px; line-height:12px; }
+}
+@container (max-width:233px) { .ow-history-head { gap:3px; } .ow-history-readout { column-gap:5px; } .ow-period-select { width:68px; } .ow-metric-number { font-size:21px; } .ow-metric-date { font-size:10px; } }
+@container (max-width:195px) {
+  .ow-goal-screen { display:none; }
+  .ow-goal-deadline { font-size:10px; }
+  .ow-goal-caption { font-size:10px; line-height:14px; }
+  .ow-bullet { padding-top:4px; }
+  .ow-bullet-axis { font-size:10px; }
+  .ow-bullet-target-label { transform:translateX(calc(-100% - 8px)); }
+  .ow-history { gap:4px; }
+  .ow-history .ow-metric-date { flex-basis:100%; line-height:12px; }
+  .ow-history .ow-metric-unit-label { white-space:nowrap; }
+}
+@media (max-width:680px) { .surface:has(.ow-metric-dialog) { width:calc(100% - 16px); } }

@@ -1,0 +1,15 @@
+const label = document.createElement('label');
+label.className = 'settings-row';
+label.append('Версия прототипа');
+const select = document.createElement('select');
+select.setAttribute('aria-label','Версия прототипа');
+select.add(new Option('Текущая · v4','/'));
+select.add(new Option('Сохранённая · v3','/v3/'));
+select.add(new Option('Промежуточная · v2','/v2/'));
+select.add(new Option('Сохранённая · v1','/v1/'));
+const root = new URL('./',import.meta.url);
+const active = ['v1','v2','v3'].find(v=>location.pathname.startsWith(root.pathname+v+'/'));
+select.value = active ? '/'+active+'/' : '/';
+select.addEventListener('change',()=>location.assign(new URL(select.value.slice(1),root)));
+label.append(select);
+document.querySelector('#workspace-settings').append(label);

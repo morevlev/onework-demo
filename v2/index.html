@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fb">
+  <script>try {document.documentElement.dataset.theme=localStorage.getItem("onework.theme")==="dark"?"dark":"light"} catch {document.documentElement.dataset.theme="light"}</script>
+  <title>Моё пространство · OneWork</title>
+  <link rel="icon" href="./assets/brand.png">
+  <link rel="preload" href="./assets/SBSansText-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=20261203v2">
+  <link rel="stylesheet" href="./approvals.css?v=20261203v2">
+  <link rel="stylesheet" href="./day.css?v=20261203v2">
+  <link rel="stylesheet" href="./theme.css?v=20261203v2">
+  <link rel="stylesheet" href="./companion.css?v=20261203v2">
+  <link rel="stylesheet" href="./timeline.css?v=20261203v2">
+  <link rel="stylesheet" href="./day-views.css?v=20261203v2">
+  <link rel="stylesheet" href="./role-brief.css?v=20261203v2">
+  <link rel="stylesheet" href="./metrics.css?v=20261203v2">
+  <link rel="stylesheet" href="./chrome-layout.css?v=20261203v2">
+  <link rel="stylesheet" href="./shell.css?v=20261203v2">
+  <link rel="stylesheet" href="./day-card.css?v=20261203v2">
+  <link rel="stylesheet" href="./day-agenda.css?v=20261203v2">
+  <link rel="stylesheet" href="./day-flow.css?v=20261203v2">
+  <link rel="stylesheet" href="./pixel-clock.css?v=20261203v2">
+  <link rel="stylesheet" href="./day-extras.css?v=20261203v2">
+</head>
+<body>
+  <a class="skip" href="#board">К виджетам</a>
+  <aside class="rail" aria-label="Навигация OneWork">
+    <button type="button" id="home" class="brand" aria-label="OneWork — на главную" title="Моё пространство"><img src="assets/menu/imgBrand.svg" alt=""></button>
+    <span class="rail-caption"><span>Пространства</span></span>
+    <nav class="rail-services" id="services" aria-label="Основная навигация"></nav>
+    <div class="rail-bottom" id="rail-bottom"></div>
+  </aside>
+  <main class="workspace">
+    <header class="page-bar">
+      <h1 id="page-title">Моё пространство</h1>
+      <nav id="pages" class="pages" aria-label="Страницы пространства"></nav>
+      <div class="tools">
+        <div id="workspace-search" class="workspace-search" role="search" aria-label="По пространству">
+          <button type="button" id="find" class="icon-button" title="Поиск по пространству" aria-label="Поиск по пространству" aria-expanded="false" aria-controls="search-field search-results">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.6"/><path d="m15.3 15.3 4.5 4.5"/></svg>
+          </button>
+          <input id="search-field" type="text" inputmode="search" autocomplete="off" placeholder="Найти в пространстве" aria-label="Поиск по пространству" hidden>
+          <button type="button" id="close-search" class="icon-button" aria-label="Закрыть поиск" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10m0-10L7 17"/></svg></button>
+          <div id="search-results" class="switch-list" hidden></div>
+        </div>
+        <button type="button" id="cancel" class="quiet" hidden>Отмена</button>
+        <button type="button" id="configure" class="tool-button" aria-pressed="false">Настроить</button>
+      </div>
+    </header>
+    <div id="board" class="board" tabindex="-1" aria-labelledby="page-title"></div>
+  </main>
+  <button type="button" class="assistant" id="assistant" aria-expanded="false" aria-controls="assistant-panel" title="Ассистент пространства" aria-label="Ассистент пространства">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 5.8a8.3 8.3 0 1 0 4.5 15.4l4 .8-.9-3.9a8.1 8.1 0 0 0 .8-5.8"/><path d="M11 12.4v1.8m5.5-1.8v1.8"/><path class="spark" d="m20.4 3.8 1.1 2.7 2.7 1.2-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.2z"/></svg>
+  </button>
+  <aside id="assistant-panel" aria-labelledby="assistant-heading" hidden>
+    <header><h2 id="assistant-heading">AI-ассистент</h2><button type="button" class="icon-button" id="assistant-close" aria-label="Закрыть чат"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg></button></header>
+    <div class="chat-scroll">
+      <div class="chat-welcome"><h3>Что посмотреть?</h3>
+        <div class="chat-prompts"><button>Ближайшие встречи</button><button>Что у меня в работе?</button><button>Что я обещал вчера?</button></div>
+      </div>
+      <div id="chat-history" role="log" aria-label="Сообщения" aria-live="polite"></div>
+    </div>
+    <form id="chat-form"><textarea rows="1" aria-label="Сообщение ассистенту" placeholder="Спросить о моём дне"></textarea><button type="submit" aria-label="Отправить сообщение" disabled>↑</button></form>
+  </aside>
+  <div id="workspace-settings" popover role="dialog" aria-label="Настройки пространства">
+    <strong>Настройки пространства</strong>
+    <label class="settings-row">Тёмная тема <button type="button" id="theme" class="icon-button"></button></label>
+    <div class="settings-row clock-slot">Время показа</div>
+  </div>
+  <dialog class="surface" id="surface" aria-labelledby="dialog-title">
+    <div class="surface-inner">
+      <header class="surface-header"><h2 id="dialog-title"></h2><button type="button" id="rename" hidden class="icon-button rename" aria-label="Переименовать виджет" title="Переименовать виджет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15-.8 4.8 4.8-.8L19 9l-4-4zM13 7l4 4"/></svg></button><button type="button" id="dismiss" class="icon-button close" aria-label="Закрыть" title="Закрыть (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></button></header>
+      <div id="dialog-body" class="surface-body"></div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="importmap">{
+  "imports": {
+    "./pix-agent.js": "./pix-agent.js?v=20261203v2",
+    "./subscriptions.js": "./subscriptions.js?v=20261203v2",
+    "./day-extras.js": "./day-extras.js?v=20261203v2",
+    "./pixel-clock.js": "./pixel-clock.js?v=20261203v2",
+    "./assistant.js": "./assistant.js?v=20261203v2",
+    "./approvals.js": "./approvals.js?v=20261203v2",
+    "./catalog.js": "./catalog.js?v=20261203v2",
+    "./companion.js": "./companion.js?v=20261203v2",
+    "./day.js": "./day.js?v=20261203v2",
+    "./demo-clock.js": "./demo-clock.js?v=20261203v2",
+    "./main.js": "./main.js?v=20261203v2",
+    "./mood.js": "./mood.js?v=20261203v2",
+    "./rail.js": "./rail.js?v=20261203v2",
+    "./resize.js": "./resize.js?v=20261203v2",
+    "./role-brief.js": "./role-brief.js?v=20261203v2",
+    "./schedule.js": "./schedule.js?v=20261203v2",
+    "./theme.js": "./theme.js?v=20261203v2",
+    "./timeline.js": "./timeline.js?v=20261203v2"
+  }
+}</script>
+  <script type="module" src="./main.js?v=20261203v2"></script>
+<script type="module" src="../version-picker.js?v=20261203v2"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+/* The content zone starts at the right edge of the rail. At these two desktop
+   thresholds the rail is 60 px: the usable zone is 1020 and 1601 px respectively. */
+:root {
+  --gutter: 40px;
+  --assistant-size: 40px;
+  --station-height: 0px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (min-width: 1080px) {
+  :root { --gutter: 48px; }
+}
+
+@media (min-width: 1661px) {
+  :root { --gutter: 56px; }
+}
+
+body {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.workspace {
+  position: fixed;
+  inset: 0 0 calc(var(--station-height) + var(--safe-bottom)) var(--rail);
+  max-width: none;
+  margin: 0;
+  padding-inline: var(--gutter);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+body.modal-open .workspace { overflow-y: hidden; }
+
+/* Desktop: the AI launcher fits in the outer margin. The illuminated rail,
+   cards and widgets stay at their original positions when it opens. */
+.assistant {
+  width: var(--assistant-size);
+  height: var(--assistant-size);
+  right: calc((var(--gutter) - var(--assistant-size)) / 2);
+  bottom: calc(20px + var(--safe-bottom));
+}
+
+@media (min-width: 681px) and (max-width: 1079px) {
+  :root { --assistant-size: 34px; }
+}
+
+/* On touch-width layouts this row supplies an unimpeded 40 px target. */
+@media (max-width: 680px) {
+  :root { --station-height: 52px; }
+}
+
+/* The companion has both text and actions. Reserve an actual workspace row
+   so both assistants can stay visible during scrolling. */
+:root[data-companion="on"] { --station-height: 64px; }
+
+:root[data-companion="on"] .assistant {
+  bottom: calc(var(--safe-bottom) + (var(--station-height) - var(--assistant-size)) / 2);
+}
+
+:root[data-companion="on"] body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  inset: auto 0 0 var(--rail);
+  height: calc(var(--station-height) + var(--safe-bottom));
+  border-top: 1px solid color-mix(in srgb, var(--muted) 18%, transparent);
+  background: var(--canvas);
+}
+
+body .ow-day-dock {
+  right: calc((var(--gutter) - var(--assistant-size)) / 2 + var(--assistant-size) + 12px);
+  bottom: calc(var(--safe-bottom) + (var(--station-height) - 50px) / 2);
+  height: 50px;
+  max-width: min(310px, calc(100% - var(--rail) - var(--gutter) - 32px));
+  gap: 7px;
+  padding: 2px 6px;
+}
+
+.ow-day-dock .ow-day-dock-caption { min-width: 0; }
+.ow-day-dock .ow-day-dock-face,
+.ow-day-dock .dock-hide { flex: none; }
+.ow-day-dock .ow-day-dock-caption strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 16px;
+}
+.ow-day-dock .ow-day-dock-caption small { line-height: 12px; }
+
+
+.toast { bottom: calc(var(--station-height) + var(--safe-bottom) + 12px); }
+
+@media (max-width: 680px) {
+  .assistant {
+    right: max(8px, env(safe-area-inset-right, 0px));
+    bottom: calc(var(--safe-bottom) + (var(--station-height) - var(--assistant-size)) / 2);
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    inset: auto 0 0 var(--rail);
+    height: calc(var(--station-height) + var(--safe-bottom));
+    border-top: 1px solid color-mix(in srgb, var(--muted) 18%, transparent);
+    background: var(--canvas);
+  }
+  body .ow-day-dock {
+    right: calc(max(8px, env(safe-area-inset-right, 0px)) + var(--assistant-size) + 10px);
+    max-width: calc(100% - var(--rail) - var(--assistant-size) - 26px - env(safe-area-inset-right, 0px));
+  }
+}
+
+/* Keep the original touch targets when the 40 px margins leave less than
+   255 px for the title, pager and toolbar. */
+@media (max-width: 378px) {
+  .page-bar {
+    height: 94px;
+    grid-template-rows: auto 35px;
+    row-gap: 2px;
+  }
+  .page-bar h1 {
+    grid-area: 1 / 1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .page-bar .pages { grid-area: 1 / 2; justify-self: end; }
+  .page-bar .tools { grid-area: 2 / 1 / 3 / 3; }
+}
+
+/* Compact controls preserve the measured card padding and header gap. */
+@media (max-width: 390px) {
+  .widget[data-kind="day"] .card-head { gap: 3px; }
+  .card-head .day-head-tools { gap: 1px; }
+  .card-head .demo-clock, .card-head .day-pet-toggle { padding-inline: 2px; }
+  .card-head .demo-clock svg { display: none; }
+  .edit-bar { gap: 2px; }
+  .edit-bar button { min-width: 29px; padding-inline: 2px; }
+  .edit-bar .move, .edit-bar .move + button { min-width: 22px; }
+}
